@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My tickets')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <h1>My tickets</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p th:if="${page.empty}">You have no tickets yet. <a th:href="@{/tickets/new}">Open one</a>.</p>
+    <table th:unless="${page.empty}">
+        <thead><tr><th>#</th><th>Subject</th><th>Priority</th><th>Status</th><th>Opened</th></tr></thead>
+        <tbody>
+        <tr th:each="t : ${page.content}">
+            <td th:text="${t.id}">1</td>
+            <td><a th:href="@{/tickets/{id}(id=${t.id})}" th:text="${t.subject}">Subject</a></td>
+            <td><span th:class="'badge ' + ${#strings.toLowerCase(t.priority)}" th:text="${t.priority}">HIGH</span></td>
+            <td th:text="${t.status}">OPEN</td>
+            <td th:text="${#temporals.format(t.createdAt, 'dd MMM yyyy HH:mm')}">01 Jan</td>
+        </tr>
+        </tbody>
+    </table>
+    <nav class="pager" th:if="${page.totalPages > 1}">
+        <a th:if="${page.hasPrevious()}" th:href="@{/tickets(page=${page.number - 1})}">Previous</a>
+        <span th:text="|Page ${page.number + 1} of ${page.totalPages}|">Page 1 of 2</span>
+        <a th:if="${page.hasNext()}" th:href="@{/tickets(page=${page.number + 1})}">Next</a>
+    </nav>
+</main>
+</body>
+</html>

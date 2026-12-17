@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: supporthub-ai
+  mvc:
+    problemdetails:
+      enabled: true                      # RFC 9457 error bodies
+  ai:
+    openai:
+      # Never commit keys: supply them through the environment or a secret store.
+      api-key: ${OPENAI_API_KEY:}
+      timeout: 30s                      # per request; the 2.1 default is 60 s
+      max-retries: 2                    # the 2.1 default is 3
+      chat:
+        options:
+          model: ${SUPPORTHUB_CHAT_MODEL:gpt-4.1-mini}
+      embedding:
+        options:
+          model: text-embedding-3-small
+    mcp:
+      server:
+        name: supporthub
+        version: 1.0.0
+        protocol: STREAMABLE                # MCP Streamable HTTP transport, endpoint /mcp
+
+supporthub:
+  ai:
+    ingest-on-startup: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics          # includes the spring.ai.* and gen_ai.* metrics

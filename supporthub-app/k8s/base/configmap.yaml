@@ -1,0 +1,12 @@
+# Non-secret settings. Secrets (DB and broker passwords) live in the
+# "supporthub-secrets" Secret, created outside Git (see secret.example.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: supporthub-config
+data:
+  SPRING_PROFILES_ACTIVE: prod
+  SUPPORTHUB_DB_URL: jdbc:postgresql://postgres:5432/supporthub
+  SUPPORTHUB_BROKER_URL: tcp://artemis:61616
+  SUPPORTHUB_ISSUER_URI: https://auth.supporthub.example.com
+  SUPPORTHUB_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces

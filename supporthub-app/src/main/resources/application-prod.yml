@@ -1,0 +1,49 @@
+# Production profile: activate with SPRING_PROFILES_ACTIVE=prod.
+# Every secret is read from the environment or a mounted secret file, never committed.
+
+spring:
+  datasource:
+    url: ${SUPPORTHUB_DB_URL}
+    username: ${SUPPORTHUB_DB_USER}
+    password: ${SUPPORTHUB_DB_PASSWORD}
+  flyway:
+    locations: classpath:db/migration   # no demo data in production
+  artemis:
+    mode: native
+    broker-url: ${SUPPORTHUB_BROKER_URL}
+    user: ${SUPPORTHUB_BROKER_USER}
+    password: ${SUPPORTHUB_BROKER_PASSWORD}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SUPPORTHUB_ISSUER_URI}
+  thymeleaf:
+    cache: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s     # graceful shutdown budget (Chapter 24)
+
+supporthub:
+  security:
+    remember-me-key: ${SUPPORTHUB_REMEMBER_ME_KEY}
+
+server:
+  forward-headers-strategy: framework   # trust X-Forwarded-* from the ingress/load balancer
+
+logging:
+  structured:
+    format:
+      console: ecs                      # JSON logs for log aggregation (Chapter 23)
+
+management:
+  endpoint:
+    health:
+      show-details: never
+  tracing:
+    sampling:
+      probability: 0.1                  # sample 10% of traces in production
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${SUPPORTHUB_OTLP_TRACES_ENDPOINT}   # e.g. an OpenTelemetry Collector

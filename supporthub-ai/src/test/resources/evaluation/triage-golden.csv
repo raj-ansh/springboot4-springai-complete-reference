@@ -1,0 +1,11 @@
+subject,description,expected
+Charged twice,My card was charged twice for the March invoice.,BILLING
+Invoice address,How do I change the company address printed on our invoices?,BILLING
+Cannot log in,The password reset email never arrives and I am locked out.,ACCOUNT
+Close account,Please close our account and delete all of our data.,ACCOUNT
+API errors,Every call to /api/tickets has failed with HTTP 500 since this morning.,TECHNICAL
+Slow ticket list,The ticket list takes 30 seconds to load for all of our agents.,TECHNICAL
+Dark mode,Please add a dark theme to the agent dashboard.,FEATURE_REQUEST
+CSV export,It would be great to export all tickets as a CSV file.,FEATURE_REQUEST
+Thank you,Thanks for the quick help last week!,OTHER
+Partnership,We would like to discuss a reseller partnership.,OTHER

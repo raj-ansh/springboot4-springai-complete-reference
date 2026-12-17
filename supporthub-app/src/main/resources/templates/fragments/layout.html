@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · SupportHub'">SupportHub</title>
+    <link rel="stylesheet" th:href="@{/css/supporthub.css}">
+</head>
+<body>
+<header th:fragment="nav" class="topbar">
+    <a class="brand" th:href="@{/}">SupportHub</a>
+    <nav>
+        <a sec:authorize="isAuthenticated()" th:href="@{/tickets}">My tickets</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/tickets/new}">New ticket</a>
+        <a sec:authorize="hasRole('AGENT')" th:href="@{/agent/queue}">Agent queue</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Sign in</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"
+              class="inline">
+            <span class="who" sec:authentication="name">user@example.com</span>
+            <button type="submit" class="link">Sign out</button>
+        </form>
+    </nav>
+</header>
+<div th:fragment="flash">
+    <p class="flash ok" th:if="${message}" th:text="${message}">Saved.</p>
+    <p class="flash err" th:if="${error}" th:text="${error}">Something went wrong.</p>
+</div>
+</body>
+</html>

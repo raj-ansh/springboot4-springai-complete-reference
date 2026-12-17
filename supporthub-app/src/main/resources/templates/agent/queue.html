@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agent queue')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <h1>Agent queue</h1>
+    <ul class="stats">
+        <li th:each="pc : ${byPriority}">
+            <span th:class="'badge ' + ${#strings.toLowerCase(pc.priority)}" th:text="${pc.priority}">HIGH</span>
+            <strong th:text="${pc.count}">3</strong>
+        </li>
+    </ul>
+    <table>
+        <thead><tr><th>#</th><th>Subject</th><th>Priority</th><th>Status</th><th>Customer</th><th>Assignee</th></tr></thead>
+        <tbody>
+        <tr th:each="t : ${page.content}">
+            <td th:text="${t.id}">1</td>
+            <td><a th:href="@{/tickets/{id}(id=${t.id})}" th:text="${t.subject}">Subject</a></td>
+            <td><span th:class="'badge ' + ${#strings.toLowerCase(t.priority)}" th:text="${t.priority}">HIGH</span></td>
+            <td th:text="${t.status}">OPEN</td>
+            <td th:text="${t.requesterEmail}">c@example.com</td>
+            <td th:text="${t.assignee} ?: '-'">-</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

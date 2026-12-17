@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: supporthub-reactive
+  webflux:
+    problemdetails:
+      enabled: true           # RFC 9457 error bodies, as in the servlet API (Chapter 10)
+  r2dbc:
+    url: r2dbc:h2:mem:///supporthub;DB_CLOSE_DELAY=-1
+  sql:
+    init:
+      mode: always            # runs schema.sql over R2DBC (Flyway would need a JDBC driver)
+  rsocket:
+    server:
+      port: 7000

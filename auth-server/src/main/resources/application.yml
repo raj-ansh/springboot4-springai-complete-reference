@@ -1,0 +1,35 @@
+# A development authorization server for SupportHub. Client secrets are shown here
+# only so the examples run; in production they come from a secret store, and
+# clients and keys are kept in a database (JdbcRegisteredClientRepository).
+server:
+  port: 9000
+
+spring:
+  application:
+    name: supporthub-auth
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:9000
+        client:
+          # A back-end integration (the billing system) calling the API as itself.
+          billing-integration:
+            registration:
+              client-id: billing-integration
+              # bcrypt hash of "billing-secret"
+              client-secret: >-
+                {bcrypt}$2a$10$AxmLKdVzl13f8zrDX8pXZefldcyEXcp.ZJTIunVVtLLzHEVodm7Pe
+              client-authentication-methods: client_secret_basic
+              authorization-grant-types: client_credentials
+              scopes: tickets.read,tickets.write
+          # The SupportHub mobile app: a public client using authorization code + PKCE.
+          supporthub-mobile:
+            registration:
+              client-id: supporthub-mobile
+              client-authentication-methods: none
+              # refresh_token is listed, but public clients get none by default.
+              authorization-grant-types: authorization_code,refresh_token
+              redirect-uris: com.supporthub.mobile:/oauth2/callback
+              scopes: openid,profile,tickets.read,tickets.write
+            require-proof-key: true
+            require-authorization-consent: true

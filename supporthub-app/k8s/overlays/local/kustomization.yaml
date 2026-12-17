@@ -1,0 +1,21 @@
+# Local verification on Docker Desktop / kind: one replica, default profile
+# (in-memory H2 and embedded Artemis), so no database, broker or Secret is needed.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Deployment
+      name: supporthub
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      kind: ConfigMap
+      name: supporthub-config
+    patch: |-
+      - op: replace
+        path: /data/SPRING_PROFILES_ACTIVE
+        value: default

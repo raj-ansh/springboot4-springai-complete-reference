@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <h1>How can we help?</h1>
+    <p class="lead">Raise a ticket, follow its progress and talk to our support team in one place.</p>
+    <p th:if="${param.logout}" class="flash ok">You have been signed out.</p>
+    <p sec:authorize="!isAuthenticated()">
+        <a class="button" th:href="@{/login}">Sign in</a>
+        <a class="button secondary" th:href="@{/register}">Create an account</a>
+    </p>
+    <p sec:authorize="isAuthenticated()">
+        <a class="button" th:href="@{/tickets/new}">Open a ticket</a>
+    </p>
+</main>
+</body>
+</html>

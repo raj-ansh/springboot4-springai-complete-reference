@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: nosql-examples
+  cassandra:
+    keyspace-name: supporthub
+    local-datacenter: datacenter1
+    schema-action: create-if-not-exists   # for learning; use CQL migrations in production
+    request:
+      timeout: 10s   # the 2s default can expire while creating tables on a busy machine

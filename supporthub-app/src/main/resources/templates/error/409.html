@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Problem')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container narrow">
+    <h1>That change isn't allowed</h1>
+    <p th:text="${message} ?: 'Sorry about that.'">Details</p>
+    <p><a th:href="@{/tickets}">Back to my tickets</a></p>
+</main>
+</body>
+</html>

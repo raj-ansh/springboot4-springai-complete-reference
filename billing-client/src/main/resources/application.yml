@@ -1,0 +1,28 @@
+# The billing system calls the SupportHub API as itself (no user involved),
+# so it uses the client credentials grant.
+spring:
+  application:
+    name: billing-client
+  main:
+    web-application-type: none
+  security:
+    oauth2:
+      client:
+        registration:
+          supporthub:
+            provider: supporthub-auth
+            client-id: billing-integration
+            client-secret: ${BILLING_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+            scope: tickets.read
+        provider:
+          supporthub-auth:
+            # token-uri needs no server at startup; issuer-uri would fetch
+            # the discovery document while the application starts.
+            token-uri: ${SUPPORTHUB_AUTH_URL:http://localhost:9000}/oauth2/token
+  http:
+    serviceclient:
+      supporthub:
+        base-url: ${SUPPORTHUB_API_URL:http://localhost:8080}
+        connect-timeout: 2s
+        read-timeout: 5s

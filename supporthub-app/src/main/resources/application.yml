@@ -1,0 +1,84 @@
+# SupportHub default configuration (local development).
+# Production overrides live in application-prod.yml; secrets come from the environment.
+
+spring:
+  application:
+    name: supporthub
+  threads:
+    virtual:
+      enabled: true            # virtual threads for request handling (Chapters 1 and 15)
+  jpa:
+    open-in-view: false        # keep database access inside the service layer
+    hibernate:
+      ddl-auto: validate       # Flyway owns the schema; Hibernate only checks it
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+  artemis:
+    mode: embedded
+    embedded:
+      queues: supporthub.tickets.opened
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The authorization server (auth-server module). The decoder is created lazily,
+          # so the application starts even when the server is not running.
+          issuer-uri: http://localhost:9000
+  http:
+    serviceclient:
+      directory:
+        base-url: ${supporthub.directory.base-url}
+        read-timeout: ${supporthub.directory.timeout}
+        connect-timeout: 1s
+  jmx:
+    enabled: true              # expose @ManagedResource beans and Actuator MBeans (Chapter 23)
+
+springdoc:
+  paths-to-match: /api/**      # document the JSON API only, not the HTML pages (Chapter 10)
+
+supporthub:
+  page-size: 20
+  backlog-warning-threshold: 50
+  urgent-response-target: 4h
+  directory:
+    base-url: http://localhost:8089
+    timeout: 2s
+  security:
+    remember-me-key: local-development-only-not-a-secret   # overridden in production
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,tickets,loggers
+    jmx:
+      exposure:
+        include: health,tickets  # JMX exposes only health by default
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+      probes:
+        enabled: true
+      status:
+        # Boot 4 key; the old management.health.status.order is silently ignored
+        order: DOWN,OUT_OF_SERVICE,BACKLOG,UP,UNKNOWN
+      group:
+        readiness:
+          include: readinessState,db
+  info:
+    java:
+      enabled: true
+    os:
+      enabled: true
+  tracing:
+    sampling:
+      probability: 1.0         # trace every request in development (the default is 0.1)
+  otlp:
+    metrics:
+      export:
+        enabled: false         # metrics are scraped through /actuator/prometheus instead
+
+logging:
+  level:
+    com.supporthub: INFO

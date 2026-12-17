@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SupportHub</title>
+</head>
+<body>
+<h1>Welcome to SupportHub</h1>
+
+<p th:if="${open}">Our team is online now (<span th:text="${hours}">08:00–20:00</span>).</p>
+<p th:unless="${open}">
+    We are offline. Opening hours: <span th:text="${hours}">08:00–20:00</span>.
+</p>
+
+<h2>Popular topics</h2>
+<ul>
+    <li th:each="topic : ${topics}" th:text="${topic}">A topic</li>
+</ul>
+</body>
+</html>

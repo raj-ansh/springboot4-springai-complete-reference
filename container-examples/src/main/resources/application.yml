@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: container-examples
+  main:
+    # No web server in this module: the application starts, runs and exits.
+    web-application-type: none

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container narrow">
+    <h1>Create an account</h1>
+    <form th:action="@{/register}" th:object="${form}" method="post" class="card">
+        <p class="flash err" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}">error</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" th:errorclass="invalid">
+        <span class="error" th:errors="*{email}">bad email</span>
+        <label for="displayName">Your name</label>
+        <input id="displayName" type="text" th:field="*{displayName}" th:errorclass="invalid">
+        <span class="error" th:errors="*{displayName}">bad name</span>
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}" th:errorclass="invalid" autocomplete="new-password">
+        <span class="error" th:errors="*{password}">too short</span>
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password">
+        <span class="error" th:errors="*{passwordConfirmed}">mismatch</span>
+        <button type="submit">Create account</button>
+    </form>
+</main>
+</body>
+</html>
