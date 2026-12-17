@@ -56,3 +56,14 @@ and the verification record.
 
 None recorded yet. If a newer minor release changes behaviour shown in the book, the
 difference will be listed here.
+
+## Feedback and errata
+
+Found a mistake in the book or the code? Open an issue at
+https://github.com/raj-ansh/springboot4-springai-complete-reference/issues
+
+## Licence
+
+The companion code is licensed under the Apache License, Version 2.0; see `LICENSE`.
+You may use it in your own projects under those terms. The book's text is not covered
+by this licence.
